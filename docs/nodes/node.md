@@ -2,7 +2,7 @@
 title: "Node"
 summary: "Node-graph card: accent header, status pip, optional absolute positioning."
 created: "2026-07-07"
-updated: "2026-07-07"
+updated: "2026-12-06"
 isdoc: true
 ---
 
@@ -22,7 +22,7 @@ import { Node } from "@tutla/design";
 | --- | --- | --- | --- |
 | `title` | `string` | yes |  |
 | `subtitle` | `string \| null` |  |  |
-| `accent` | `NodeAccent` |  |  |
+| `accent` | `NodeAccent` |  | Node colour. Defaults to neutral `gold`. |
 | `selected` | `boolean` |  |  |
 | `state` | `NodeState` |  |  |
 | `children` | `React.ReactNode` |  |  |
@@ -37,4 +37,4 @@ import { Node } from "@tutla/design";
 ## Types
 
 - `NodeState` = `"running" \| "success" \| "warning" \| "error" \| null`
-- `NodeAccent` = `"violet" \| "indigo" \| "green" \| "red" \| "cyan" \| "orange"`
+- `NodeAccent` = `"gold" \| "violet" \| "indigo" \| "green" \| "red" \| "cyan" \| "orange"`

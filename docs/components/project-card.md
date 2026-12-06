@@ -22,7 +22,7 @@ import { ProjectCard } from "@tutla/design";
 | --- | --- | --- | --- |
 | `name` | `string` | yes |  |
 | `tag` | `string` | yes |  |
-| `accent` | `ProjectAccent` |  |  |
+| `accent` | `ProjectAccent \| "gold"` |  | Card colour. Defaults to neutral `gold`. |
 | `icon` | `React.ReactNode` |  |  |
 | `logo` | `string \| null` |  |  |
 | `desc` | `string` | yes |  |

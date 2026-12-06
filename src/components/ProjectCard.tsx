@@ -10,7 +10,8 @@ const ACCENTS: ProjectAccent[] = ["violet", "indigo", "green", "red", "cyan", "o
 export interface ProjectCardProps {
   name: string;
   tag: string;
-  accent?: ProjectAccent;
+  /** Card colour. Defaults to neutral `gold`. */
+  accent?: ProjectAccent | "gold";
   icon?: React.ReactNode;
   logo?: string | null;
   desc: string;
@@ -28,15 +29,16 @@ export interface ProjectCardProps {
 
 /** Rich, accent-themed project showcase card with tilt, code snippet, feature pills and links. */
 export function ProjectCard({
-  name, tag, accent = "violet", icon = null, logo = null, desc, features = [],
+  name, tag, accent = "gold", icon = null, logo = null, desc, features = [],
   snippet = null, badge = null, github = null, wiki = null, href, tilt = true, style = {}, className,
 }: ProjectCardProps) {
   const ref = useTilt<HTMLElement>({ max: 9, enabled: tilt });
-  const a: ProjectAccent = ACCENTS.includes(accent) ? accent : "violet";
-  const text = `var(--proj-${a}-text)`;
-  const border = `var(--proj-${a}-border)`;
-  const hover = `var(--proj-${a}-hover)`;
-  const glow = `var(--proj-${a}-glow)`;
+  const a = accent !== "gold" && ACCENTS.includes(accent) ? accent : "gold";
+  const gold = a === "gold";
+  const text = gold ? "var(--text-gold-soft)" : `var(--proj-${a}-text)`;
+  const border = gold ? "var(--border-1)" : `var(--proj-${a}-border)`;
+  const hover = gold ? "var(--border-2)" : `var(--proj-${a}-hover)`;
+  const glow = gold ? "var(--ink-surface)" : `var(--proj-${a}-glow)`;
 
   return (
     <article

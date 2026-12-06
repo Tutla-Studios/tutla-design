@@ -3,11 +3,12 @@
 import React from "react";
 
 export type NodeState = "running" | "success" | "warning" | "error" | null;
-export type NodeAccent = "violet" | "indigo" | "green" | "red" | "cyan" | "orange";
+export type NodeAccent = "gold" | "violet" | "indigo" | "green" | "red" | "cyan" | "orange";
 
 export interface NodeProps {
   title: string;
   subtitle?: string | null;
+  /** Node colour. Defaults to neutral `gold`. */
   accent?: NodeAccent;
   selected?: boolean;
   state?: NodeState;
@@ -23,12 +24,12 @@ export interface NodeProps {
 
 /** Node-graph card: accent header, status pip, optional absolute positioning. Compose with `Port` and `Wire`. */
 export function Node({
-  title, subtitle = null, accent = "indigo", selected = false, state = null,
+  title, subtitle = null, accent = "gold", selected = false, state = null,
   children, headerActions = null, x = null, y = null, width = 240, style = {}, className, onClick,
 }: NodeProps) {
-  const textVar = `var(--proj-${accent}-text)`;
-  const borderVar = `var(--proj-${accent}-border)`;
-  const glowVar = `var(--proj-${accent}-glow)`;
+  const textVar = accent === "gold" ? "var(--text-gold-soft)" : `var(--proj-${accent}-text)`;
+  const borderVar = accent === "gold" ? "var(--border-2)" : `var(--proj-${accent}-border)`;
+  const glowVar = accent === "gold" ? "rgba(205,177,127,0.05)" : `var(--proj-${accent}-glow)`;
 
   const statePipMap: Record<NonNullable<NodeState>, string> = {
     running: "var(--state-info-text)",
