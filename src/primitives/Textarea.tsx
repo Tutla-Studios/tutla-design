@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useId, useState } from "react";
 import type { FieldState } from "./Input";
 
 export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
@@ -23,8 +23,10 @@ const STATE_MAP: Record<FieldState, { border: string; focus: string; hint: strin
 export function Textarea({
   value, defaultValue, onChange, placeholder = "", label = null, hint = null,
   rows = 5, state = "default", disabled = false, resize = "vertical",
-  id, style = {}, textareaStyle = {}, className, ...rest
+  id: idProp, style = {}, textareaStyle = {}, className, ...rest
 }: TextareaProps) {
+  const autoId = useId();
+  const id = idProp ?? autoId;
   const [focus, setFocus] = useState(false);
   const s = STATE_MAP[state] || STATE_MAP.default;
   const borderColor = disabled ? "rgba(205,177,127,0.10)" : focus ? s.focus : s.border;

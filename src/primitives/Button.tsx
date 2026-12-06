@@ -1,10 +1,11 @@
 "use client";
 
 import React from "react";
+import { SmartLink } from "./SmartLink";
 import { useMagnetic } from "./animations/useMagnetic";
 
-export type ButtonVariant = "accent" | "ghost" | "danger";
-export type ButtonSize = "sm" | "md";
+export type ButtonVariant = "accent" | "ghost" | "danger" | "plain";
+export type ButtonSize = "sm" | "md" | "icon";
 
 interface CommonProps {
   children?: React.ReactNode;
@@ -32,6 +33,7 @@ export type ButtonProps = AnchorProps | NativeButtonProps;
 
 const SIZES: Record<ButtonSize, { pad: string; fs: string }> = {
   sm: { pad: "9px 16px", fs: "0.78rem" },
+  icon: { pad: "7px", fs: "0.78rem" },
   md: { pad: "12px 20px", fs: "0.9rem" },
 };
 
@@ -47,7 +49,10 @@ function variantStyle(variant: ButtonVariant, disabled: boolean): React.CSSPrope
   if (variant === "danger") {
     return disabled
       ? { background: "rgba(239,68,68,0.06)", color: "rgba(252,165,165,0.4)", borderColor: "rgba(239,68,68,0.12)", boxShadow: "0 2px 0 rgba(0,0,0,0.35)", border: "1px solid rgba(239,68,68,0.12)" }
-      : { background: "var(--state-error-bg)", color: "var(--state-error-text)", border: "1px solid var(--state-error-border)", boxShadow: "var(--lip-ghost)" };
+      : { background: "var(--state-error-bg)", color: "var(--state-error-text)", border: "1px solid var(--state-error-border)", borderColor: "var(--state-error-border)", boxShadow: "var(--lip-ghost)" };
+  }
+  if (variant === "plain") {
+    return { background: "transparent", color: disabled ? "rgba(244,239,224,0.32)" : "var(--text-body)", border: "1px solid transparent", borderColor: "transparent", boxShadow: "none" };
   }
   // ghost
   return disabled
@@ -58,7 +63,8 @@ function variantStyle(variant: ButtonVariant, disabled: boolean): React.CSSPrope
 /**
  * The one button primitive. Renders an `<a>` when given `href`, otherwise a
  * native `<button>`. Merges the accent (gold lip), ghost (outlined) and danger
- * treatments from tutla.net and account.tutla.net.
+ * treatments from tutla.net and account.tutla.net, plus a `plain` (no chrome)
+ * variant and an `icon` size for icon-only buttons.
  *
  *   <Button variant="accent" href="/start">Get started</Button>
  *   <Button variant="ghost" onClick={save}>Save</Button>
@@ -106,7 +112,7 @@ export function Button(props: ButtonProps) {
     if (variant === "accent") el.style.boxShadow = ACCENT_SHADOW_HOVER;
     else {
       el.style.background = variant === "danger" ? "rgba(239,68,68,0.14)" : "var(--ink-surface2)";
-      el.style.borderColor = variant === "danger" ? "var(--state-error-hover)" : "var(--accent)";
+      el.style.borderColor = variant === "danger" ? "var(--state-error-hover)" : variant === "plain" ? "transparent" : "var(--accent)";
     }
   };
   const hoverOut = (e: React.MouseEvent) => {
@@ -124,12 +130,12 @@ export function Button(props: ButtonProps) {
     const { href, external, magnetic: _m, variant: _v, size: _s, disabled: _d, style: _st, className: _c, children: _ch, ...rest } =
       props as AnchorProps;
     return (
-      <a
-        ref={magRef as React.Ref<HTMLAnchorElement>}
-        href={disabled ? undefined : href}
+      <SmartLink
+        innerRef={magRef as React.Ref<HTMLAnchorElement>}
+        href={href}
+        external={external}
         aria-disabled={disabled || undefined}
-        target={external && !disabled ? "_blank" : undefined}
-        rel={external && !disabled ? "noopener noreferrer" : undefined}
+        tabIndex={disabled ? -1 : undefined}
         className={className}
         style={{ ...base, ...(disabled ? { pointerEvents: "none" } : null) }}
         onMouseEnter={hoverIn}
@@ -137,9 +143,10 @@ export function Button(props: ButtonProps) {
         onMouseDown={pressDown}
         onMouseUp={pressUp}
         {...rest}
+        {...(disabled ? { onClick: (e: React.MouseEvent) => e.preventDefault() } : null)}
       >
         {children}
-      </a>
+      </SmartLink>
     );
   }
 

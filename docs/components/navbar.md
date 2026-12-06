@@ -2,7 +2,7 @@
 title: "Navbar"
 summary: "Fixed top navigation."
 created: "2026-07-07"
-updated: "2026-07-07"
+updated: "2026-12-06"
 isdoc: true
 ---
 
@@ -25,6 +25,7 @@ import { Navbar } from "@tutla/design";
 | `label` | `string` | yes |  |
 | `href` | `string` | yes |  |
 | `external` | `boolean` |  |  |
+| `accent` | `boolean` |  | Colour the link gold. |
 
 ## `SocialLink` props
 
@@ -39,6 +40,7 @@ import { Navbar } from "@tutla/design";
 | --- | --- | --- | --- |
 | `brand` | `string` |  |  |
 | `brandSuffix` | `string` |  |  |
+| `brandHref` | `string` |  | Where the brand links to. |
 | `links` | `NavLink[]` |  |  |
 | `social` | `SocialLink[]` |  |  |
 | `action` | `React.ReactNode` |  |  |

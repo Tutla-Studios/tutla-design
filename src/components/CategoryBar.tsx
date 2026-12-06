@@ -22,6 +22,8 @@ export function CategoryBar({ categories, active, onChange, style = {}, classNam
         return (
           <button
             key={cat}
+            type="button"
+            aria-pressed={isActive}
             onClick={() => onChange(cat)}
             style={{
               padding: "5px 12px", borderRadius: "var(--radius-sm)", fontSize: "0.7rem", fontWeight: 600,

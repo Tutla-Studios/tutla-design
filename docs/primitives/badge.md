@@ -2,7 +2,7 @@
 title: "Badge"
 summary: "Tiny uppercase pill label."
 created: "2026-07-07"
-updated: "2026-07-07"
+updated: "2026-12-06"
 isdoc: true
 ---
 
@@ -23,5 +23,7 @@ import { Badge } from "@tutla/design";
 | `children` | `React.ReactNode` |  |  |
 | `variant` | `"gold" \| "outline"` |  |  |
 | `accent` | `ProjectAccent \| null` |  | Project accent for the outline variant (violet, green, red, …). |
+| `tone` | `"success" \| "warning" \| "error" \| "muted" \| null` |  | Semantic colour for the outline variant. Wins over `accent`. |
+| `icon` | `React.ReactNode` |  |  |
 | `style` | `React.CSSProperties` |  |  |
 | `className` | `string` |  |  |

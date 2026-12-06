@@ -37,7 +37,8 @@ The library is divided exactly along the four layers of the system:
 ├── styles/                the style system — all spacing/colours/type/motion
 │   ├── tokens.css         ← single source of truth (CSS variables)
 │   ├── base.css           document defaults, scrollbar, selection
-│   └── animations.css     keyframes + animation classes
+│   ├── animations.css     keyframes + animation classes
+│   └── components.css     hover/responsive component styles, `.tutla-prose`
 ├── tokens                 the same token values as JS objects
 └── tailwind-preset        Tailwind theme extension
 ```
@@ -48,9 +49,10 @@ All colour, spacing, radius, typography and motion values live as CSS custom pro
 
 | Import | What you get |
 | --- | --- |
-| `@tutla/design/styles` | tokens **+** base document styles **+** every animation class |
+| `@tutla/design/styles` | tokens **+** base document styles **+** every animation class **+** component styles |
 | `@tutla/design/styles/tokens.css` | just the `:root` variables |
 | `@tutla/design/styles/animations.css` | just keyframes + animation classes |
+| `@tutla/design/styles/components.css` | just hover, responsive and prose styles |
 | `@tutla/design/tokens` | the same values as JS objects (`colors`, `space`, `radius`, …) |
 | `@tutla/design/tailwind-preset` | Tailwind theme extension (`tan-*`, `ink-*`, `shadow-lip`, `ease-spring`, …) |
 
@@ -68,7 +70,7 @@ import { colors, space, radius } from "@tutla/design/tokens";
 
 Self-contained base building blocks, styled straight from the tokens.
 
-`Button` (`AccentButton` / `GhostButton` aliases) · `Badge` · `Chip` · `Eyebrow` · `IconTile` · `Logo` · `Panel` · `SectionLabel` · `Note` · `Input` · `Textarea` · `Select` · `Code` · `Kbd` · `Blockquote`
+`Button` (`AccentButton` / `GhostButton` aliases) · `Badge` · `Chip` · `Eyebrow` · `IconTile` · `Logo` · `Panel` · `SectionLabel` · `Note` · `Input` · `Textarea` · `Select` · `Checkbox` · `FieldLabel` · `Code` · `Kbd` · `Blockquote` · `Prose` · `Avatar` · `Spinner` · `SmartLink` / `LinkProvider`
 
 ```tsx
 import { Button, Input, Badge } from "@tutla/design/primitives";
@@ -105,13 +107,35 @@ function Page() {
 
 Composites built from primitives + animations, plus elements with no native HTML equivalent.
 
-`RichTextEditor` · `DatePicker` · `ColorPicker` · `Accordion` · `Message` · `Tooltip` · `ContextMenu` · `Table` · `Terminal` · `CredRow` · `CategoryBar` · `FeatureCard` · `FeatureRow` · `ProjectCard` · `Navbar` · `CTABanner` · node graph (`Node` · `Port` · `Wire`)
+`RichTextEditor` · `DatePicker` · `ColorPicker` · `Accordion` · `Message` · `Tooltip` · `ContextMenu` · `DropdownMenu` · `EmptyState` · `Tabs` · `Pagination` · `Breadcrumbs` · `Sidebar` · `PageHeader` · `Footer` · `StatCard` · `Table` · `Terminal` · `CredRow` · `CategoryBar` · `FeatureCard` · `FeatureRow` · `ProjectCard` · `Navbar` · `CTABanner` · node graph (`Node` · `Port` · `Wire`)
 
 ```tsx
 import { RichTextEditor, ProjectCard, Navbar } from "@tutla/design/components";
 
 <RichTextEditor label="Body" onChange={setHtml} />
 <ProjectCard name="machiaOS" tag="Linux" accent="cyan" desc="…" features={["Wayland"]} />
+```
+
+### Client-side links
+
+Components with an `href` (`Button`, `Panel`, `Chip`, `ProjectCard`, `Navbar`, `Tabs`, …) render
+a plain `<a>` by default. Wrap your app in `LinkProvider` to route internal URLs through your
+framework's link instead:
+
+```tsx
+"use client";
+import Link from "next/link";
+import { LinkProvider } from "@tutla/design";
+
+export function Providers({ children }: { children: React.ReactNode }) {
+  return <LinkProvider component={Link}>{children}</LinkProvider>;
+}
+```
+
+### Markdown
+
+```tsx
+<Prose><ReactMarkdown>{source}</ReactMarkdown></Prose>
 ```
 
 ### Styling escape hatches
@@ -126,7 +150,7 @@ or hook up your own CSS/Tailwind classes without forking the component.
 ```
 
 A few components apply `style`/`className` to their visible surface rather than a
-wrapper: `Tooltip` and `ContextMenu` target the floating bubble/menu, and `Wire`
+wrapper: `Tooltip`, `ContextMenu` and `DropdownMenu` target the floating bubble/menu, and `Wire`
 targets its SVG overlay.
 
 ---

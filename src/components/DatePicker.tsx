@@ -1,9 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useId, useState } from "react";
 import type { FieldState } from "../primitives/Input";
 
 export interface DatePickerProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "type"> {
+  /** Pick a date, or a date and time. */
+  type?: "date" | "datetime-local";
   label?: string | null;
   hint?: string | null;
   state?: FieldState;
@@ -19,9 +21,11 @@ const STATE_MAP: Record<FieldState, { border: string; focus: string; hint: strin
 
 /** Styled native date input (`colorScheme: dark`) with the shared field chrome. */
 export function DatePicker({
-  value, defaultValue, onChange, label = null, hint = null, min, max,
-  state = "default", disabled = false, id, style = {}, className, ...rest
+  value, defaultValue, onChange, label = null, hint = null, type = "date", min, max,
+  state = "default", disabled = false, id: idProp, style = {}, className, ...rest
 }: DatePickerProps) {
+  const autoId = useId();
+  const id = idProp ?? autoId;
   const [focus, setFocus] = useState(false);
   const s = STATE_MAP[state] || STATE_MAP.default;
   const borderColor = disabled ? "rgba(205,177,127,0.10)" : focus ? s.focus : s.border;
@@ -42,7 +46,7 @@ export function DatePicker({
       }}>
         <span aria-hidden style={{ color: "var(--tan-500)", fontSize: "0.85rem", display: "inline-flex" }}>▤</span>
         <input
-          id={id} type="date" value={value as string} defaultValue={defaultValue as string}
+          id={id} type={type} value={value as string} defaultValue={defaultValue as string}
           onChange={onChange} min={min as string} max={max as string} disabled={disabled}
           onFocus={() => setFocus(true)} onBlur={() => setFocus(false)}
           style={{

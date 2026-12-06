@@ -29,7 +29,7 @@ export function Table({ columns = null, rows = null, children = null, dense = fa
 
   return (
     <div className={className} style={{
-      border: "1px solid var(--border-1)", borderRadius: "var(--radius-lg)", overflow: "hidden",
+      border: "1px solid var(--border-1)", borderRadius: "var(--radius-lg)", overflowX: "auto",
       background: "var(--ink-base)", fontFamily: "var(--font-mono)", ...style,
     }}>
       {caption ? (

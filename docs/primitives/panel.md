@@ -2,7 +2,7 @@
 title: "Panel"
 summary: "Base surface container — a raised, bordered card."
 created: "2026-07-07"
-updated: "2026-07-07"
+updated: "2026-12-06"
 isdoc: true
 ---
 
@@ -23,5 +23,7 @@ import { Panel } from "@tutla/design";
 | --- | --- | --- | --- |
 | `children` | `React.ReactNode` |  |  |
 | `accent` | `boolean` |  | Tint the border with the gold accent. |
+| `href` | `string` |  | Make the whole panel a link. |
+| `external` | `boolean` |  | With `href`: open in a new tab. |
 | `style` | `React.CSSProperties` |  |  |
 | `className` | `string` |  |  |

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { SmartLink } from "../primitives/SmartLink";
 import { useTilt } from "../primitives/animations/useTilt";
 import type { ProjectAccent } from "../styles/tokens";
 
@@ -18,6 +19,8 @@ export interface ProjectCardProps {
   badge?: string | null;
   github?: string | null;
   wiki?: string | null;
+  /** Make the whole card a link. */
+  href?: string;
   tilt?: boolean;
   style?: React.CSSProperties;
   className?: string;
@@ -26,7 +29,7 @@ export interface ProjectCardProps {
 /** Rich, accent-themed project showcase card with tilt, code snippet, feature pills and links. */
 export function ProjectCard({
   name, tag, accent = "violet", icon = null, logo = null, desc, features = [],
-  snippet = null, badge = null, github = null, wiki = null, tilt = true, style = {}, className,
+  snippet = null, badge = null, github = null, wiki = null, href, tilt = true, style = {}, className,
 }: ProjectCardProps) {
   const ref = useTilt<HTMLElement>({ max: 9, enabled: tilt });
   const a: ProjectAccent = ACCENTS.includes(accent) ? accent : "violet";
@@ -45,11 +48,12 @@ export function ProjectCard({
         border: `1px solid ${border}`,
         background: `linear-gradient(160deg, ${glow}, transparent 60%), rgba(255,255,255,0.012)`,
         fontFamily: "var(--font-mono)", willChange: "transform",
-        transition: "border-color 300ms, box-shadow 300ms",
+        transition: "border-color 300ms, box-shadow 300ms", ...style,
       }}
       onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.borderColor = hover; (e.currentTarget as HTMLElement).style.boxShadow = "var(--shadow-card)"; }}
       onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.borderColor = border; (e.currentTarget as HTMLElement).style.boxShadow = "none"; }}
     >
+      {href ? <SmartLink href={href} aria-label={name} style={{ position: "absolute", inset: 0, zIndex: 2, borderRadius: "inherit" }} /> : null}
       {badge ? (
         <span style={{
           position: "absolute", top: 16, right: 16, zIndex: 2, fontSize: "0.58rem", fontWeight: 800,
@@ -95,7 +99,7 @@ export function ProjectCard({
       </div>
 
       {github || wiki ? (
-        <div style={{ display: "flex", gap: "16px", paddingTop: 4 }} data-depth="12">
+        <div style={{ position: "relative", zIndex: 3, display: "flex", gap: "16px", paddingTop: 4 }} data-depth="12">
           {github ? <a href={github} target="_blank" rel="noopener noreferrer" style={linkStyle("var(--text-body)")}>GitHub</a> : null}
           {wiki ? <a href={wiki} target="_blank" rel="noopener noreferrer" style={linkStyle("var(--text-muted)")}>Wiki</a> : null}
         </div>

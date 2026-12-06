@@ -2,7 +2,7 @@
 title: "Button"
 summary: "The one button primitive."
 created: "2026-07-07"
-updated: "2026-07-07"
+updated: "2026-12-06"
 isdoc: true
 ---
 
@@ -12,7 +12,8 @@ isdoc: true
 
 The one button primitive. Renders an `<a>` when given `href`, otherwise a
 native `<button>`. Merges the accent (gold lip), ghost (outlined) and danger
-treatments from tutla.net and account.tutla.net.
+treatments from tutla.net and account.tutla.net, plus a `plain` (no chrome)
+variant and an `icon` size for icon-only buttons.
 
 ```tsx
 <Button variant="accent" href="/start">Get started</Button>
@@ -41,6 +42,6 @@ import { GhostButton } from "@tutla/design";
 
 ## Types
 
-- `ButtonVariant` = `"accent" \| "ghost" \| "danger"`
-- `ButtonSize` = `"sm" \| "md"`
+- `ButtonVariant` = `"accent" \| "ghost" \| "danger" \| "plain"`
+- `ButtonSize` = `"sm" \| "md" \| "icon"`
 - `ButtonProps` = `AnchorProps \| NativeButtonProps`

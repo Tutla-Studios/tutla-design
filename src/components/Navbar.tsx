@@ -1,11 +1,14 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { SmartLink } from "../primitives/SmartLink";
 
 export interface NavLink {
   label: string;
   href: string;
   external?: boolean;
+  /** Colour the link gold. */
+  accent?: boolean;
 }
 
 export interface SocialLink {
@@ -16,6 +19,8 @@ export interface SocialLink {
 export interface NavbarProps {
   brand?: string;
   brandSuffix?: string;
+  /** Where the brand links to. */
+  brandHref?: string;
   links?: NavLink[];
   social?: SocialLink[];
   action?: React.ReactNode;
@@ -29,11 +34,11 @@ export interface NavbarProps {
  * own `links`, `social` icons and an `action` (e.g. a sign-in `Button`).
  */
 export function Navbar({
-  brand = "tutla", brandSuffix = ".net", links = [], social = [], action = null, style = {}, className,
+  brand = "tutla", brandSuffix = ".net", brandHref = "#", links = [], social = [], action = null, style = {}, className,
 }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [isMobile, setIsMobile] = useState(() => typeof window !== "undefined" && window.innerWidth < 768);
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
     const h = () => setScrolled(window.scrollY > 40);
@@ -76,30 +81,30 @@ export function Navbar({
       }}
     >
       <div style={{ maxWidth: "var(--container-max)", margin: "0 auto", padding: "18px var(--container-pad)", display: "flex", alignItems: "center", gap: "32px" }}>
-        <a href="#" style={{ display: "flex", alignItems: "center", gap: "9px", textDecoration: "none", color: "var(--tan-100)", flexShrink: 0 }}>
+        <SmartLink href={brandHref} style={{ display: "flex", alignItems: "center", gap: "9px", textDecoration: "none", color: "var(--tan-100)", flexShrink: 0 }}>
           <span style={{ fontWeight: 800, fontSize: "1.18rem", letterSpacing: "-0.02em" }}>{brand}</span>
           <span style={{ fontSize: "0.82rem", marginLeft: -2, color: "var(--text-muted)" }}>{brandSuffix}</span>
-        </a>
+        </SmartLink>
 
         {!isMobile && (
           <div style={{ display: "flex", alignItems: "center", gap: "6px", marginLeft: "auto" }}>
             {links.map((l) => (
-              <a key={l.label} href={l.href} target={l.external ? "_blank" : undefined} rel={l.external ? "noopener noreferrer" : undefined}
+              <SmartLink key={l.label} href={l.href} external={l.external}
                 className="tutla-nav-lnk"
                 style={{
                   position: "relative", fontSize: "0.7rem", fontWeight: 600, textTransform: "uppercase",
                   letterSpacing: "0.16em", padding: "10px 14px", borderRadius: 8, textDecoration: "none",
-                  color: "var(--text-body)", transition: "color 200ms",
+                  color: l.accent ? "var(--text-gold-soft)" : "var(--text-body)", transition: "color 200ms",
                 }}
                 onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = "var(--tan-100)"; }}
-                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = "var(--text-body)"; }}>
+                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = l.accent ? "var(--text-gold-soft)" : "var(--text-body)"; }}>
                 {l.label}
-              </a>
+              </SmartLink>
             ))}
           </div>
         )}
 
-        {!isMobile && (
+        {!isMobile && (social.length > 0 || action) && (
           <div style={{ display: "flex", alignItems: "center", gap: "6px", marginLeft: "4px", paddingLeft: "14px", borderLeft: "1px solid var(--border-1)" }}>
             {social.map((s, i) => (
               <a key={i} href={s.href} target="_blank" rel="noopener noreferrer"
@@ -147,27 +152,27 @@ export function Navbar({
       </div>
 
       {isMobile && (
-        <div style={{ maxHeight: mobileOpen ? "600px" : "0", overflow: "hidden", transition: "max-height 320ms cubic-bezier(0.4,0,0.2,1)" }}>
+        <div style={{ visibility: mobileOpen ? "visible" : "hidden", maxHeight: mobileOpen ? "600px" : "0", overflow: "hidden", transition: "max-height 320ms cubic-bezier(0.4,0,0.2,1)" }}>
           <div style={{
             borderTop: "1px solid var(--border-1)",
             padding: mobileOpen ? "8px var(--container-pad) 20px" : "0 var(--container-pad)",
             display: "flex", flexDirection: "column",
           }}>
             {links.map((l) => (
-              <a key={l.label} href={l.href} target={l.external ? "_blank" : undefined} rel={l.external ? "noopener noreferrer" : undefined}
+              <SmartLink key={l.label} href={l.href} external={l.external}
                 onClick={() => setMobileOpen(false)}
                 style={{
                   fontSize: "0.78rem", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.14em",
-                  padding: "13px 0", textDecoration: "none", color: "var(--text-body)",
+                  padding: "13px 0", textDecoration: "none", color: l.accent ? "var(--text-gold-soft)" : "var(--text-body)",
                   borderBottom: "1px solid var(--border-1)", display: "flex", alignItems: "center",
                   justifyContent: "space-between", transition: "color 200ms",
                 }}
                 onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = "var(--tan-100)"; }}
-                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = "var(--text-body)"; }}
+                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = l.accent ? "var(--text-gold-soft)" : "var(--text-body)"; }}
               >
                 {l.label}
                 <span style={{ fontSize: "0.7rem", color: "var(--text-muted)" }}>{l.external ? "↗" : "›"}</span>
-              </a>
+              </SmartLink>
             ))}
             {social.length > 0 && (
               <div style={{ display: "flex", gap: 8, paddingTop: 16 }}>

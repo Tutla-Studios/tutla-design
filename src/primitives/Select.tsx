@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useId, useState } from "react";
 import type { FieldState } from "./Input";
 
 export type SelectOption = string | number | { value: string | number; label: string; disabled?: boolean };
@@ -25,9 +25,11 @@ const STATE_MAP: Record<FieldState, { border: string; focus: string; hint: strin
 /** Native `<select>` styled to match the system, with a custom caret. */
 export function Select({
   value, defaultValue, onChange, options = [], label = null, hint = null,
-  placeholder = null, state = "default", disabled = false, id,
+  placeholder = null, state = "default", disabled = false, id: idProp,
   style = {}, selectStyle = {}, className, ...rest
 }: SelectProps) {
+  const autoId = useId();
+  const id = idProp ?? autoId;
   const [focus, setFocus] = useState(false);
   const s = STATE_MAP[state] || STATE_MAP.default;
   const borderColor = disabled ? "rgba(205,177,127,0.10)" : focus ? s.focus : s.border;
@@ -59,13 +61,13 @@ export function Select({
             width: "100%", background: "transparent", border: "none", outline: "none",
             color: "var(--text-primary)", fontFamily: "var(--font-mono)", fontSize: "0.85rem",
             fontWeight: 500, padding: "10px 36px 10px 13px", letterSpacing: "-0.005em",
-            cursor: disabled ? "not-allowed" : "pointer", appearance: "none", ...selectStyle,
+            cursor: disabled ? "not-allowed" : "pointer", appearance: "none", colorScheme: "dark", ...selectStyle,
           }}
           {...rest}
         >
           {placeholder ? <option value="" disabled hidden>{placeholder}</option> : null}
           {norm.map((o) => (
-            <option key={o.value} value={o.value} disabled={o.disabled}>{o.label}</option>
+            <option key={o.value} value={o.value} disabled={o.disabled} style={{ background: "var(--ink-surface)", color: "var(--text-primary)" }}>{o.label}</option>
           ))}
         </select>
         <span aria-hidden style={{

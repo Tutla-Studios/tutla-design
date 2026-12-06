@@ -2,7 +2,7 @@
 title: "Chip"
 summary: "Rounded tag that lifts and warms on hover."
 created: "2026-07-07"
-updated: "2026-07-07"
+updated: "2026-12-06"
 isdoc: true
 ---
 
@@ -22,5 +22,8 @@ import { Chip } from "@tutla/design";
 | --- | --- | --- | --- |
 | `children` | `React.ReactNode` |  |  |
 | `icon` | `React.ReactNode` |  |  |
+| `size` | `"sm" \| "md"` |  |  |
+| `href` | `string` |  | Make the chip a link. |
+| `onRemove` | `() => void` |  | Show a remove button that calls this. |
 | `style` | `React.CSSProperties` |  |  |
 | `className` | `string` |  |  |

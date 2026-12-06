@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useId, useState } from "react";
 
 export type FieldState = "default" | "success" | "warning" | "error";
 
@@ -30,8 +30,10 @@ const labelStyle: React.CSSProperties = {
 export function Input({
   value, defaultValue, onChange, placeholder = "", type = "text",
   label = null, hint = null, prefix = null, suffix = null,
-  state = "default", disabled = false, id, style = {}, inputStyle = {}, className, ...rest
+  state = "default", disabled = false, id: idProp, style = {}, inputStyle = {}, className, ...rest
 }: InputProps) {
+  const autoId = useId();
+  const id = idProp ?? autoId;
   const [focus, setFocus] = useState(false);
   const s = STATE_MAP[state] || STATE_MAP.default;
   const borderColor = disabled ? "rgba(205,177,127,0.10)" : focus ? s.focus : s.border;
