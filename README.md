@@ -201,6 +201,19 @@ npm run build       # optional bundle build (tsup → dist/) for non-TS consumer
 
 Icons in examples (`react-icons`, `lucide-react`) are **not** bundled — pass any icon node you like as `icon` / `children`.
 
+### Releasing
+
+Bump `version` in `package.json`, commit, then push a matching tag:
+
+```bash
+git tag v0.5.1 && git push origin v0.5.1
+```
+
+`.github/workflows/publish.yml` checks the types and publishes to npm. It uses npm trusted
+publishing, so no token is stored: on npmjs.com, `@tutla/design` > Settings > Trusted publishing
+lists GitHub Actions, repository `Tutla-Studios/tutla-design`, workflow `publish.yml`. The
+workflow skips a version that is already on npm.
+
 ## Developer's Note
 
 *These components were extracted from the websites using AI so expect a lot of it, too lazy to filter through it*
