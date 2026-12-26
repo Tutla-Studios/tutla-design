@@ -14,7 +14,9 @@ export interface FooterSocial {
 }
 
 export interface TutlaFooterProps {
-  /** Text after the "tutla" wordmark, e.g. ".net" or " wiki". */
+  /** The wordmark. Defaults to "tutla"; a product can use its own name, e.g. "tuskcord". */
+  brand?: string;
+  /** Text after the wordmark, e.g. ".net", " wiki" or ".tutla.net". */
   brandSuffix?: string;
   /** Where the wordmark links to. */
   brandHref?: string;
@@ -42,6 +44,8 @@ export interface TutlaFooterProps {
   columns?: FooterColumn[];
   /** Replace the icon row. Defaults to `TUTLA_FOOTER_SOCIAL`. */
   social?: FooterSocial[];
+  /** Text at the bottom left. Defaults to "© <year> Tutla. Useful, open, and actually good." */
+  copyright?: React.ReactNode;
   /**
    * This site's domain, e.g. "wiki.tutla.net". Shown in the bottom bar, and
    * shared links that point to this site's own home page are left out.
@@ -173,6 +177,7 @@ function FooterColumns({ cols, own = false }: { cols: FooterColumn[]; own?: bool
  *   />
  */
 export function TutlaFooter({
+  brand = "tutla",
   brandSuffix = ".net",
   brandHref,
   blurb = "Open-source tools, plugins, mods, and software. Built by people who care about quality.",
@@ -184,6 +189,7 @@ export function TutlaFooter({
   extraColumns,
   columns,
   social = TUTLA_FOOTER_SOCIAL,
+  copyright,
   site,
   style = {},
   className,
@@ -206,7 +212,7 @@ export function TutlaFooter({
         <div className="tutla-footer-brand">
           <SmartLink href={brandHref ?? (home || "/")}
             style={{ display: "inline-flex", alignItems: "baseline", textDecoration: "none", color: "var(--tan-100)", marginBottom: 14 }}>
-            <span style={{ fontWeight: 900, fontSize: "1.18rem", letterSpacing: "-0.02em" }}>tutla</span>
+            <span style={{ fontWeight: 900, fontSize: "1.18rem", letterSpacing: "-0.02em" }}>{brand}</span>
             <span style={{ fontSize: "0.82rem", color: "var(--text-muted)", whiteSpace: "pre" }}>{brandSuffix}</span>
           </SmartLink>
           <p style={{ fontSize: "0.78rem", lineHeight: 1.65, color: "var(--text-muted)", margin: 0 }}>{blurb}</p>
@@ -231,7 +237,7 @@ export function TutlaFooter({
         </div>
       ) : null}
       <div className="tutla-footer-bottom">
-        <span>© {new Date().getFullYear()} Tutla. Useful, open, and actually good.</span>
+        <span>{copyright ?? `© ${new Date().getFullYear()} Tutla. Useful, open, and actually good.`}</span>
         {site ? <span>{site}</span> : null}
       </div>
     </footer>

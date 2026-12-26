@@ -54,7 +54,8 @@ import { TutlaFooter } from "@tutla/design";
 
 | Prop | Type | Required | Description |
 | --- | --- | --- | --- |
-| `brandSuffix` | `string` |  | Text after the "tutla" wordmark, e.g. ".net" or " wiki". |
+| `brand` | `string` |  | The wordmark. Defaults to "tutla"; a product can use its own name, e.g. "tuskcord". |
+| `brandSuffix` | `string` |  | Text after the wordmark, e.g. ".net", " wiki" or ".tutla.net". |
 | `brandHref` | `string` |  | Where the wordmark links to. |
 | `blurb` | `string` |  | Short line under the wordmark. |
 | `home` | `string` |  | Base address of tutla.net. Links to tutla.net pages are built from it, so tutla.net itself can pass `""` to get relative links. |
@@ -65,6 +66,7 @@ import { TutlaFooter } from "@tutla/design";
 | `extraColumns` | `FooterColumn[]` |  | @deprecated Use `siteColumns`. |
 | `columns` | `FooterColumn[]` |  | @deprecated Use `sharedColumns`. |
 | `social` | `FooterSocial[]` |  | Replace the icon row. Defaults to `TUTLA_FOOTER_SOCIAL`. |
+| `copyright` | `React.ReactNode` |  | Text at the bottom left. Defaults to "© <year> Tutla. Useful, open, and actually good." |
 | `site` | `string` |  | This site's domain, e.g. "wiki.tutla.net". Shown in the bottom bar, and shared links that point to this site's own home page are left out. |
 | `style` | `React.CSSProperties` |  |  |
 | `className` | `string` |  |  |
