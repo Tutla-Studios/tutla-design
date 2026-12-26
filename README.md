@@ -119,7 +119,7 @@ import { RichTextEditor, ProjectCard, Navbar } from "@tutla/design/components";
 ### The shared site footer
 
 `TutlaFooter` is the one footer every Tutla site uses: the wordmark, the studio's social
-icons, the shared link columns (products, resources, studio, legal) and the bottom bar.
+icons, five link columns (apps, Minecraft, developers, studio, legal) and the bottom bar.
 Change the links in `src/components/TutlaFooter.tsx` and every site picks them up on its
 next update of the package.
 

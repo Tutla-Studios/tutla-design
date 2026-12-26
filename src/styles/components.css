@@ -17,8 +17,9 @@
   max-width: var(--container-max); margin: 0 auto; padding: 54px var(--container-pad) 40px;
   display: flex; justify-content: space-between; gap: 48px; flex-wrap: wrap;
 }
-.tutla-footer-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; font-size: 0.8rem; }
-@media (min-width: 768px) { .tutla-footer-cols { grid-template-columns: repeat(var(--tutla-footer-cols, 4), minmax(0, auto)); } }
+.tutla-footer-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 36px; font-size: 0.8rem; }
+@media (min-width: 640px) { .tutla-footer-cols { grid-template-columns: repeat(3, minmax(0, auto)); } }
+@media (min-width: 1024px) { .tutla-footer-cols { grid-template-columns: repeat(var(--tutla-footer-cols, 5), minmax(0, auto)); } }
 .tutla-footer-link { color: var(--text-body); text-decoration: none; transition: color 200ms; }
 .tutla-footer-link:hover { color: var(--tan-100); }
 .tutla-footer-bottom {

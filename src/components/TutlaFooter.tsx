@@ -60,65 +60,70 @@ export const TUTLA_FOOTER_SOCIAL: FooterSocial[] = [
   { label: "YouTube", href: "https://youtube.com/@tutlamc", icon: YOUTUBE_ICON },
 ];
 
-/** The shared link columns. `home` is tutla.net's address ("" for relative links on tutla.net). */
+/** The shared link columns: apps, Minecraft, developers, studio and legal. `home` is tutla.net's address ("" for relative links on tutla.net). */
 export function tutlaFooterColumns(home = "https://tutla.net"): FooterColumn[] {
   return [
     {
-      title: "Products",
+      title: "Apps",
       links: [
         { label: "Riddance", href: "https://riddance.tutla.net" },
         { label: "TuskCord", href: "https://tuskcord.tutla.net" },
         { label: "Medieval Library", href: "https://medieval.tutla.net" },
         { label: "Tutla Assistant", href: "https://assistant.tutla.net" },
-        { label: "PvP+", href: "https://modrinth.com/plugin/pvp-plus-plugin", external: true },
-        { label: "Manhunt+", href: "https://github.com/Tutla-Studios/manhunt-plus", external: true },
-        { label: "TutlaClient", href: "https://github.com/Tutla-Studios/TutlaClient", external: true },
-        { label: "TuSK", href: "https://tusk.tutla.net" },
-        { label: "Tums", href: "https://wiki.tutla.net/tums" },
-        { label: "CTML", href: "https://wiki.tutla.net/ctml" },
+        { label: "Twoice", href: `${home}/#projects` },
       ],
     },
     {
-      title: "Resources",
+      title: "Minecraft",
       links: [
+        { label: "PvP+", href: "https://modrinth.com/plugin/pvp-plus-plugin", external: true },
+        { label: "Manhunt+", href: "https://github.com/Tutla-Studios/manhunt-plus", external: true },
+        { label: "TutlaClient", href: "https://github.com/Tutla-Studios/TutlaClient", external: true },
+        { label: "Tums", href: "https://wiki.tutla.net/tums" },
+        { label: "CTML", href: "https://wiki.tutla.net/ctml" },
+        { label: "All on Modrinth", href: "https://modrinth.com/user/TutlaMC", external: true },
+      ],
+    },
+    {
+      title: "Developers",
+      links: [
+        { label: "TuSK", href: "https://tusk.tutla.net" },
+        { label: "Tusan", href: "https://wiki.tutla.net/tusan" },
         { label: "Wiki", href: "https://wiki.tutla.net" },
-        { label: "Blog", href: `${home}/blog` },
         { label: "Tools", href: "https://tools.tutla.net" },
         { label: "Tracker", href: "https://tracker.tutla.net" },
         { label: "Status", href: "https://status.tutla.net" },
-        { label: "Account", href: "https://account.tutla.net" },
-        { label: "Mods & plugins", href: "https://modrinth.com/user/TutlaMC", external: true },
-        { label: "RSS", href: `${home}/feed.xml` },
       ],
     },
     {
       title: "Studio",
       links: [
-        { label: "Projects", href: `${home}/#projects` },
+        { label: "All projects", href: `${home}/#projects` },
         { label: "About", href: `${home}/about` },
-        { label: "Contact", href: `${home}/contact` },
-        { label: "Hiring", href: `${home}/hiring` },
+        { label: "Blog", href: `${home}/blog` },
         { label: "Shop", href: `${home}/shop` },
-        { label: "Discord", href: "https://discord.tutla.net", external: true },
-        { label: "GitHub", href: "https://github.com/Tutla-Studios", external: true },
+        { label: "Hiring", href: `${home}/hiring` },
+        { label: "Contact", href: `${home}/contact` },
+        { label: "Account", href: "https://account.tutla.net" },
       ],
     },
     {
       title: "Legal",
       links: [
-        { label: "Terms of Service", href: `${home}/legal/terms` },
-        { label: "Privacy Policy", href: `${home}/legal/privacy` },
-        { label: "Cookie Policy", href: `${home}/legal/cookies` },
-        { label: "Acceptable Use", href: `${home}/legal/acceptable-use` },
-        { label: "Copyright Policy", href: `${home}/legal/copyright-policy` },
+        { label: "Terms", href: `${home}/legal/terms` },
+        { label: "Privacy", href: `${home}/legal/privacy` },
+        { label: "Cookies", href: `${home}/legal/cookies` },
+        { label: "Acceptable use", href: `${home}/legal/acceptable-use` },
+        { label: "Copyright", href: `${home}/legal/copyright-policy` },
+        { label: "RSS feed", href: `${home}/feed.xml` },
       ],
     },
   ];
 }
 
 /**
- * The footer every Tutla site shares: wordmark, social icons, the studio's link
- * columns and a bottom bar. Data-driven, so a site can add its own columns.
+ * The footer every Tutla site shares: wordmark, social icons, five link columns
+ * (apps, Minecraft, developers, studio, legal) and a bottom bar. Data-driven, so a site can add its own columns.
  *
  *   <TutlaFooter brandSuffix=" wiki" site="wiki.tutla.net" />
  *   <TutlaFooter home="" site="tutla.net" />   // on tutla.net itself
@@ -136,16 +141,11 @@ export function TutlaFooter({
   className,
 }: TutlaFooterProps) {
   const cols = [...extraColumns, ...(columns ?? tutlaFooterColumns(home))];
-  const legal = [
-    { label: "Legal", href: `${home}/legal` },
-    { label: "Privacy", href: `${home}/legal/privacy` },
-    { label: "Terms", href: `${home}/legal/terms` },
-  ];
   return (
     <footer className={["tutla-footer", className].filter(Boolean).join(" ")}
       style={{ position: "relative", zIndex: 10, borderTop: "1px solid var(--border-1)", fontFamily: "var(--font-mono)", ...style }}>
       <div className="tutla-footer-main">
-        <div style={{ maxWidth: 260 }}>
+        <div style={{ maxWidth: 240 }}>
           <SmartLink href={brandHref ?? (home || "/")}
             style={{ display: "inline-flex", alignItems: "baseline", textDecoration: "none", color: "var(--tan-100)", marginBottom: 14 }}>
             <span style={{ fontWeight: 900, fontSize: "1.18rem", letterSpacing: "-0.02em" }}>tutla</span>
@@ -175,10 +175,7 @@ export function TutlaFooter({
       </div>
       <div className="tutla-footer-bottom">
         <span>© {new Date().getFullYear()} Tutla. Useful, open, and actually good.</span>
-        <div style={{ display: "flex", alignItems: "center", gap: 20, flexWrap: "wrap" }}>
-          {legal.map((l) => <SmartLink key={l.label} href={l.href} className="tutla-link-muted">{l.label}</SmartLink>)}
-          {site ? <span>{site}</span> : null}
-        </div>
+        {site ? <span>{site}</span> : null}
       </div>
     </footer>
   );

@@ -1,6 +1,6 @@
 ---
 title: "TutlaFooter"
-summary: "The footer every Tutla site shares: wordmark, social icons, the studio's link columns and a bottom bar."
+summary: "The footer every Tutla site shares: wordmark, social icons, five link columns (apps, Minecraft, developers, studio, legal) and a bottom bar."
 created: "2026-12-26"
 updated: "2026-12-26"
 isdoc: true
@@ -12,14 +12,14 @@ isdoc: true
 
 ## tutlaFooterColumns
 
-The shared link columns. `home` is tutla.net's address ("" for relative links on tutla.net).
+The shared link columns: apps, Minecraft, developers, studio and legal. `home` is tutla.net's address ("" for relative links on tutla.net).
 
 ```ts
 import { tutlaFooterColumns } from "@tutla/design";
 ```
 
-The footer every Tutla site shares: wordmark, social icons, the studio's link
-columns and a bottom bar. Data-driven, so a site can add its own columns.
+The footer every Tutla site shares: wordmark, social icons, five link columns
+(apps, Minecraft, developers, studio, legal) and a bottom bar. Data-driven, so a site can add its own columns.
 
 ```tsx
 <TutlaFooter brandSuffix=" wiki" site="wiki.tutla.net" />
