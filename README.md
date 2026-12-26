@@ -119,9 +119,14 @@ import { RichTextEditor, ProjectCard, Navbar } from "@tutla/design/components";
 ### The shared site footer
 
 `TutlaFooter` is the one footer every Tutla site uses: the wordmark, the studio's social
-icons, five link columns (apps, Minecraft, developers, studio, legal) and the bottom bar.
-Change the links in `src/components/TutlaFooter.tsx` and every site picks them up on its
-next update of the package.
+icons, the shared studio columns (apps, Minecraft, developers, studio, legal) and the bottom
+bar. Change the shared links in `src/components/TutlaFooter.tsx` and every site picks them up
+on its next update of the package.
+
+A site comes first in its own footer. Pass its links as `siteColumns`, as many columns as it
+needs: they sit beside the wordmark with gold titles, and the shared columns move to a row of
+their own below, headed "More from Tutla". A shared link that points back to the site, or one
+the site already lists, is left out. `hideShared` drops whole shared columns.
 
 ```tsx
 import { TutlaFooter } from "@tutla/design";
@@ -129,16 +134,18 @@ import { TutlaFooter } from "@tutla/design";
 // On tutla.net, so its own links stay relative:
 <TutlaFooter home="" site="tutla.net" />
 
-// On a subdomain, with one column of its own in front:
+// On a subdomain, with its own columns first:
 <TutlaFooter
   brandSuffix=" wiki"
+  brandHref="/"
   site="wiki.tutla.net"
-  extraColumns={[{ title: "Wiki", links: [{ label: "Getting started", href: "/tutla-wiki" }] }]}
+  siteColumns={[{ title: "Wiki", links: [{ label: "Getting started", href: "/tutla-wiki" }] }]}
+  hideShared={["Legal"]}
 />
 ```
 
-`tutlaFooterColumns(home)` and `TUTLA_FOOTER_SOCIAL` are exported too, if a site needs to
-reorder or trim the defaults.
+`tutlaFooterColumns(home)` and `TUTLA_FOOTER_SOCIAL` are exported too, and `sharedColumns`
+replaces the shared set if a site needs to reorder or trim it.
 
 ### Client-side links
 

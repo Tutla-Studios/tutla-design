@@ -25,13 +25,27 @@ export interface TutlaFooterProps {
    * tutla.net itself can pass `""` to get relative links.
    */
   home?: string;
-  /** Replace the shared link columns. Defaults to `tutlaFooterColumns(home)`. */
-  columns?: FooterColumn[];
-  /** Extra columns for this site, placed before the shared ones. */
+  /**
+   * This site's own columns, as many as it needs. They come first, beside the
+   * wordmark, and the shared studio columns move to a row of their own below.
+   */
+  siteColumns?: FooterColumn[];
+  /** Titles of shared columns to leave out on this site, e.g. `["Legal"]`. */
+  hideShared?: string[];
+  /** Replace the shared studio columns. Defaults to `tutlaFooterColumns(home)`. */
+  sharedColumns?: FooterColumn[];
+  /** Heading over the shared row when the site has its own columns. */
+  sharedTitle?: string;
+  /** @deprecated Use `siteColumns`. */
   extraColumns?: FooterColumn[];
+  /** @deprecated Use `sharedColumns`. */
+  columns?: FooterColumn[];
   /** Replace the icon row. Defaults to `TUTLA_FOOTER_SOCIAL`. */
   social?: FooterSocial[];
-  /** Small label at the bottom right, e.g. the site's domain. */
+  /**
+   * This site's domain, e.g. "wiki.tutla.net". Shown in the bottom bar, and
+   * shared links that point to this site's own home page are left out.
+   */
   site?: string;
   style?: React.CSSProperties;
   className?: string;
@@ -121,31 +135,75 @@ export function tutlaFooterColumns(home = "https://tutla.net"): FooterColumn[] {
   ];
 }
 
+/** Normalised address of a link, for spotting the same link twice. */
+function linkKey(href: string): string {
+  return href.replace(/^https?:\/\//, "").replace(/\/+$/, "").toLowerCase();
+}
+
+function FooterColumns({ cols, own = false }: { cols: FooterColumn[]; own?: boolean }) {
+  return (
+    <>
+      {cols.map((col) => (
+        <div key={col.title} style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          <p style={{
+            fontSize: "0.62rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.16em", margin: "0 0 6px",
+            color: own ? "var(--accent)" : "var(--text-muted)",
+          }}>
+            {col.title}
+          </p>
+          {col.links.map((l) => (
+            <SmartLink key={l.label} href={l.href} external={l.external} className="tutla-footer-link">{l.label}</SmartLink>
+          ))}
+        </div>
+      ))}
+    </>
+  );
+}
+
 /**
- * The footer every Tutla site shares: wordmark, social icons, five link columns
- * (apps, Minecraft, developers, studio, legal) and a bottom bar. Data-driven, so a site can add its own columns.
+ * The footer every Tutla site shares. A site puts its own columns first with
+ * `siteColumns`, beside the wordmark; the shared studio columns (apps,
+ * Minecraft, developers, studio, legal) then sit in a row of their own below.
+ * Without site columns, the shared columns sit beside the wordmark.
  *
- *   <TutlaFooter brandSuffix=" wiki" site="wiki.tutla.net" />
  *   <TutlaFooter home="" site="tutla.net" />   // on tutla.net itself
+ *   <TutlaFooter
+ *     brandSuffix=" wiki" brandHref="/" site="wiki.tutla.net"
+ *     siteColumns={[{ title: "Wiki", links: [{ label: "Getting started", href: "/tutla-wiki" }] }]}
+ *   />
  */
 export function TutlaFooter({
   brandSuffix = ".net",
   brandHref,
   blurb = "Open-source tools, plugins, mods, and software. Built by people who care about quality.",
   home = "https://tutla.net",
+  siteColumns,
+  hideShared = [],
+  sharedColumns,
+  sharedTitle = "More from Tutla",
+  extraColumns,
   columns,
-  extraColumns = [],
   social = TUTLA_FOOTER_SOCIAL,
   site,
   style = {},
   className,
 }: TutlaFooterProps) {
-  const cols = [...extraColumns, ...(columns ?? tutlaFooterColumns(home))];
+  const own = siteColumns ?? extraColumns ?? [];
+  // A link the site already shows, or one to the site's own home page, isn't repeated below.
+  const taken = new Set(own.flatMap((c) => c.links.map((l) => linkKey(l.href))));
+  if (site) taken.add(linkKey(site));
+  const hidden = new Set(hideShared.map((t) => t.toLowerCase()));
+  const shared = (sharedColumns ?? columns ?? tutlaFooterColumns(home))
+    .filter((c) => !hidden.has(c.title.toLowerCase()))
+    .map((c) => ({ ...c, links: c.links.filter((l) => !taken.has(linkKey(l.href))) }))
+    .filter((c) => c.links.length > 0);
+  const hasOwn = own.length > 0;
+
   return (
     <footer className={["tutla-footer", className].filter(Boolean).join(" ")}
       style={{ position: "relative", zIndex: 10, borderTop: "1px solid var(--border-1)", fontFamily: "var(--font-mono)", ...style }}>
       <div className="tutla-footer-main">
-        <div style={{ maxWidth: 240 }}>
+        <div className="tutla-footer-brand">
           <SmartLink href={brandHref ?? (home || "/")}
             style={{ display: "inline-flex", alignItems: "baseline", textDecoration: "none", color: "var(--tan-100)", marginBottom: 14 }}>
             <span style={{ fontWeight: 900, fontSize: "1.18rem", letterSpacing: "-0.02em" }}>tutla</span>
@@ -160,19 +218,18 @@ export function TutlaFooter({
             ))}
           </div>
         </div>
-        <nav aria-label="Footer" className="tutla-footer-cols" style={{ ["--tutla-footer-cols" as string]: String(cols.length) }}>
-          {cols.map((col) => (
-            <div key={col.title} style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-              <p style={{ fontSize: "0.62rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.16em", color: "var(--text-muted)", margin: "0 0 6px" }}>
-                {col.title}
-              </p>
-              {col.links.map((l) => (
-                <SmartLink key={l.label} href={l.href} external={l.external} className="tutla-footer-link">{l.label}</SmartLink>
-              ))}
-            </div>
-          ))}
+        <nav aria-label={hasOwn ? "Site" : "Footer"} className="tutla-footer-cols">
+          <FooterColumns cols={hasOwn ? own : shared} own={hasOwn} />
         </nav>
       </div>
+      {hasOwn && shared.length > 0 ? (
+        <div className="tutla-footer-shared">
+          <p className="tutla-footer-shared-title">{sharedTitle}</p>
+          <nav aria-label={sharedTitle} className="tutla-footer-cols">
+            <FooterColumns cols={shared} />
+          </nav>
+        </div>
+      ) : null}
       <div className="tutla-footer-bottom">
         <span>© {new Date().getFullYear()} Tutla. Useful, open, and actually good.</span>
         {site ? <span>{site}</span> : null}

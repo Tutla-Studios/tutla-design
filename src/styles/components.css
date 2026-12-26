@@ -15,12 +15,25 @@
 /* ── TutlaFooter ─────────────────────────────────────────────── */
 .tutla-footer-main {
   max-width: var(--container-max); margin: 0 auto; padding: 54px var(--container-pad) 40px;
-  display: flex; justify-content: space-between; gap: 48px; flex-wrap: wrap;
+  display: flex; gap: 32px 56px; flex-wrap: wrap; align-items: flex-start;
 }
-.tutla-footer-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 36px; font-size: 0.8rem; }
-@media (min-width: 640px) { .tutla-footer-cols { grid-template-columns: repeat(3, minmax(0, auto)); } }
-@media (min-width: 1024px) { .tutla-footer-cols { grid-template-columns: repeat(var(--tutla-footer-cols, 5), minmax(0, auto)); } }
-.tutla-footer-link { color: var(--text-body); text-decoration: none; transition: color 200ms; }
+.tutla-footer-brand { flex: 0 1 240px; }
+.tutla-footer-main > .tutla-footer-cols { flex: 1 1 520px; }
+/* Any number of columns: they fill the row and wrap, two to a row on phones. */
+.tutla-footer-cols {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 32px 36px; font-size: 0.8rem;
+}
+@media (max-width: 420px) { .tutla-footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tutla-footer-shared {
+  max-width: var(--container-max); margin: 0 auto; padding: 28px var(--container-pad) 40px;
+  border-top: 1px solid var(--border-1);
+}
+.tutla-footer-shared-title {
+  margin: 0 0 20px; font-size: 0.62rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.16em; color: var(--text-muted);
+}
+.tutla-footer-link { color: var(--text-body); text-decoration: none; transition: color 200ms; overflow-wrap: anywhere; }
 .tutla-footer-link:hover { color: var(--tan-100); }
 .tutla-footer-bottom {
   max-width: var(--container-max); margin: 0 auto; padding: 22px var(--container-pad);
