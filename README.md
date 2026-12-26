@@ -107,7 +107,7 @@ function Page() {
 
 Composites built from primitives + animations, plus elements with no native HTML equivalent.
 
-`RichTextEditor` · `DatePicker` · `ColorPicker` · `Accordion` · `Message` · `Tooltip` · `ContextMenu` · `DropdownMenu` · `EmptyState` · `Tabs` · `Pagination` · `Breadcrumbs` · `Sidebar` · `PageHeader` · `Footer` · `StatCard` · `Table` · `Terminal` · `CredRow` · `CategoryBar` · `FeatureCard` · `FeatureRow` · `ProjectCard` · `Navbar` · `CTABanner` · node graph (`Node` · `Port` · `Wire`)
+`RichTextEditor` · `DatePicker` · `ColorPicker` · `Accordion` · `Message` · `Tooltip` · `ContextMenu` · `DropdownMenu` · `EmptyState` · `Tabs` · `Pagination` · `Breadcrumbs` · `Sidebar` · `PageHeader` · `Footer` · `TutlaFooter` · `StatCard` · `Table` · `Terminal` · `CredRow` · `CategoryBar` · `FeatureCard` · `FeatureRow` · `ProjectCard` · `Navbar` · `CTABanner` · node graph (`Node` · `Port` · `Wire`)
 
 ```tsx
 import { RichTextEditor, ProjectCard, Navbar } from "@tutla/design/components";
@@ -115,6 +115,30 @@ import { RichTextEditor, ProjectCard, Navbar } from "@tutla/design/components";
 <RichTextEditor label="Body" onChange={setHtml} />
 <ProjectCard name="machiaOS" tag="Linux" accent="cyan" desc="…" features={["Wayland"]} />
 ```
+
+### The shared site footer
+
+`TutlaFooter` is the one footer every Tutla site uses: the wordmark, the studio's social
+icons, the shared link columns (products, resources, studio, legal) and the bottom bar.
+Change the links in `src/components/TutlaFooter.tsx` and every site picks them up on its
+next update of the package.
+
+```tsx
+import { TutlaFooter } from "@tutla/design";
+
+// On tutla.net, so its own links stay relative:
+<TutlaFooter home="" site="tutla.net" />
+
+// On a subdomain, with one column of its own in front:
+<TutlaFooter
+  brandSuffix=" wiki"
+  site="wiki.tutla.net"
+  extraColumns={[{ title: "Wiki", links: [{ label: "Getting started", href: "/tutla-wiki" }] }]}
+/>
+```
+
+`tutlaFooterColumns(home)` and `TUTLA_FOOTER_SOCIAL` are exported too, if a site needs to
+reorder or trim the defaults.
 
 ### Client-side links
 

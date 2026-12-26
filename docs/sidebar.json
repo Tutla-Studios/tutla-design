@@ -60,7 +60,8 @@
         "Table": "/tutla-design/components/table",
         "Tabs": "/tutla-design/components/tabs",
         "Terminal": "/tutla-design/components/terminal",
-        "Tooltip": "/tutla-design/components/tooltip"
+        "Tooltip": "/tutla-design/components/tooltip",
+        "TutlaFooter": "/tutla-design/components/tutla-footer"
     },
     "Nodes": {
         "Node": "/tutla-design/nodes/node",

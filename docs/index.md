@@ -2,7 +2,7 @@
 title: "Tutla Design"
 summary: "Warm gold on near-black. Primitives, animations and composite React components."
 created: "2026-07-07"
-updated: "2026-12-06"
+updated: "2026-12-26"
 isdoc: true
 ---
 
@@ -20,6 +20,6 @@ import "@tutla/design/styles";
 
 - **Primitives** — Avatar, Badge, Blockquote, Button, Checkbox, Chip, Code, Eyebrow, FieldLabel, IconTile, Input, Kbd, Logo, Note, Panel, Prose, SectionLabel, Select, SmartLink, Spinner, Textarea
 - **Animations** — BackgroundGrid, CursorBlink, CursorFX, ParticleCanvas, prefersReducedMotion, Reveal, useCursorFX, useMagnetic, useReveal, useTilt, useTypewriter
-- **Components** — Accordion, Breadcrumbs, CategoryBar, ColorPicker, ContextMenu, CredRow, CTABanner, DatePicker, DropdownMenu, EmptyState, FeatureCard, FeatureRow, Footer, Message, Navbar, PageHeader, Pagination, ProjectCard, RichTextEditor, Sidebar, StatCard, Table, Tabs, Terminal, Tooltip
+- **Components** — Accordion, Breadcrumbs, CategoryBar, ColorPicker, ContextMenu, CredRow, CTABanner, DatePicker, DropdownMenu, EmptyState, FeatureCard, FeatureRow, Footer, Message, Navbar, PageHeader, Pagination, ProjectCard, RichTextEditor, Sidebar, StatCard, Table, Tabs, Terminal, Tooltip, TutlaFooter
 - **Nodes** — Node, Port, Wire
 - **Styles** — CSS Animations

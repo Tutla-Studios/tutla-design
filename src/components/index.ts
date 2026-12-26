@@ -40,6 +40,10 @@ export { Sidebar, type SidebarProps, type SidebarItem } from "./Sidebar";
 // Layout
 export { PageHeader, type PageHeaderProps } from "./PageHeader";
 export { Footer, type FooterProps } from "./Footer";
+export {
+  TutlaFooter, tutlaFooterColumns, TUTLA_FOOTER_SOCIAL,
+  type TutlaFooterProps, type FooterColumn, type FooterSocial,
+} from "./TutlaFooter";
 export { Navbar, type NavbarProps, type NavLink, type SocialLink } from "./Navbar";
 export { CTABanner, type CTABannerProps } from "./CTABanner";
 

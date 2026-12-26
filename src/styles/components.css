@@ -12,6 +12,22 @@
 .tutla-link-muted { color: var(--text-muted); text-decoration: none; transition: color 200ms; }
 .tutla-link-muted:hover { color: var(--text-gold-soft); }
 
+/* ── TutlaFooter ─────────────────────────────────────────────── */
+.tutla-footer-main {
+  max-width: var(--container-max); margin: 0 auto; padding: 54px var(--container-pad) 40px;
+  display: flex; justify-content: space-between; gap: 48px; flex-wrap: wrap;
+}
+.tutla-footer-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; font-size: 0.8rem; }
+@media (min-width: 768px) { .tutla-footer-cols { grid-template-columns: repeat(var(--tutla-footer-cols, 4), minmax(0, auto)); } }
+.tutla-footer-link { color: var(--text-body); text-decoration: none; transition: color 200ms; }
+.tutla-footer-link:hover { color: var(--tan-100); }
+.tutla-footer-bottom {
+  max-width: var(--container-max); margin: 0 auto; padding: 22px var(--container-pad);
+  border-top: 1px solid var(--border-1); font-size: 0.74rem; color: var(--text-muted);
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 16px;
+}
+@media (min-width: 768px) { .tutla-footer-bottom { flex-direction: row; } }
+
 /* ── Tabs ───────────────────────────────────────────────────── */
 .tutla-tabs { scrollbar-width: none; }
 .tutla-tabs::-webkit-scrollbar { display: none; }
