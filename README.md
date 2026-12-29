@@ -210,16 +210,11 @@ Icons in examples (`react-icons`, `lucide-react`) are **not** bundled — pass a
 
 ### Releasing
 
-Bump `version` in `package.json`, commit, then push a matching tag:
+Bump `version` in `package.json`, commit, then publish from your machine:
 
 ```bash
-git tag v0.5.1 && git push origin v0.5.1
+npm run typecheck && npm publish --access public
 ```
-
-`.github/workflows/publish.yml` checks the types and publishes to npm. It uses npm trusted
-publishing, so no token is stored: on npmjs.com, `@tutla/design` > Settings > Trusted publishing
-lists GitHub Actions, repository `Tutla-Studios/tutla-design`, workflow `publish.yml`. The
-workflow skips a version that is already on npm.
 
 ## Developer's Note
 
