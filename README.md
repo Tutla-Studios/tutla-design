@@ -116,6 +116,23 @@ import { RichTextEditor, ProjectCard, Navbar } from "@tutla/design/components";
 <ProjectCard name="machiaOS" tag="Linux" accent="cyan" desc="…" features={["Wayland"]} />
 ```
 
+### The navbar
+
+`Navbar` fits itself to the screen. On phones (below 768px), and on any wider screen where the
+links, social icons and `action` don't fit in one row, the links and icons move into a hamburger
+drawer. So a site can add links without setting a breakpoint of its own. The `action` stays in
+the bar at every size; keep it short.
+
+```tsx
+<Navbar
+  brand="tuskcord" brandSuffix=".tutla.net" brandHref="/"
+  links={[{ label: "Docs", href: "/docs" }, { label: "Premium", href: "/premium", accent: true }]}
+  action={<Button href="/login" size="sm">Sign in</Button>}
+/>
+```
+
+The layout comes from `@tutla/design/styles`, so import that too.
+
 ### The shared site footer
 
 `TutlaFooter` is the one footer every Tutla site uses: the wordmark, the studio's social

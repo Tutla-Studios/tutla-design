@@ -42,6 +42,55 @@
 }
 @media (min-width: 768px) { .tutla-footer-bottom { flex-direction: row; } }
 
+/* ── Navbar ─────────────────────────────────────────────────────
+   data-collapsed is set once the browser has measured the bar. Until then the
+   screen width decides, so a phone gets the menu button from the first paint. */
+.tutla-nav-row {
+  --nav-gap: 24px;
+  position: relative; max-width: var(--container-max); margin: 0 auto; padding: 18px var(--container-pad);
+  display: flex; align-items: center; gap: var(--nav-gap);
+}
+.tutla-nav-brand { display: flex; align-items: center; gap: 9px; flex-shrink: 0; white-space: nowrap; color: var(--tan-100); text-decoration: none; }
+.tutla-nav-suffix { min-width: 0; overflow: hidden; text-overflow: ellipsis; margin-left: -2px; font-size: 0.82rem; color: var(--text-muted); }
+.tutla-nav-links { display: flex; align-items: center; gap: 6px; flex-shrink: 0; margin-left: auto; white-space: nowrap; }
+.tutla-nav-social { display: flex; align-items: center; gap: 6px; flex-shrink: 0; padding-left: 14px; border-left: 1px solid var(--border-1); }
+.tutla-nav-action { flex-shrink: 0; white-space: nowrap; }
+.tutla-nav-toggle {
+  display: none; place-items: center; flex-shrink: 0; width: 40px; height: 40px; padding: 0; cursor: pointer;
+  color: var(--text-body); background: transparent; border: 1px solid var(--border-1); border-radius: 8px;
+  transition: background 200ms, border-color 200ms;
+}
+.tutla-nav-toggle:hover, .tutla-nav-toggle[aria-expanded="true"] { border-color: var(--border-2); }
+.tutla-nav-toggle:hover { background: var(--ink-surface); }
+.tutla-nav-drawer {
+  display: none; visibility: hidden; max-height: 0; overflow: hidden;
+  transition: max-height 320ms cubic-bezier(0.4, 0, 0.2, 1), visibility 320ms;
+}
+/* Scrolls by itself when the links are taller than the screen, like on a phone held sideways. */
+.tutla-nav-drawer[data-open="true"] { visibility: visible; max-height: calc(100vh - 80px); max-height: calc(100dvh - 80px); overflow-y: auto; }
+.tutla-nav-drawer-inner { display: flex; flex-direction: column; padding: 8px var(--container-pad) 20px; border-top: 1px solid var(--border-1); }
+
+.tutla-nav[data-collapsed="true"] .tutla-nav-row { gap: 8px; }
+.tutla-nav[data-collapsed="true"] .tutla-nav-brand { margin-right: auto; flex-shrink: 1; min-width: 0; }
+.tutla-nav[data-collapsed="true"] .tutla-nav-links, .tutla-nav[data-collapsed="true"] .tutla-nav-social { position: absolute; top: 0; left: 0; width: max-content; visibility: hidden; pointer-events: none; }
+.tutla-nav[data-collapsed="true"] .tutla-nav-toggle { display: grid; }
+.tutla-nav[data-collapsed="true"] .tutla-nav-drawer { display: block; }
+@media (max-width: 767px) {
+  .tutla-nav:not([data-collapsed]) .tutla-nav-row { gap: 8px; }
+  .tutla-nav:not([data-collapsed]) .tutla-nav-brand { margin-right: auto; flex-shrink: 1; min-width: 0; }
+  .tutla-nav:not([data-collapsed]) .tutla-nav-links, .tutla-nav:not([data-collapsed]) .tutla-nav-social { position: absolute; top: 0; left: 0; width: max-content; visibility: hidden; pointer-events: none; }
+  .tutla-nav:not([data-collapsed]) .tutla-nav-toggle { display: grid; }
+  .tutla-nav:not([data-collapsed]) .tutla-nav-drawer { display: block; }
+}
+@media (max-width: 420px) {
+  .tutla-nav-row, .tutla-nav-drawer-inner { padding-left: 18px; padding-right: 18px; }
+}
+@media (max-width: 360px) {
+  /* Room for the action and the menu button on the smallest phones. */
+  .tutla-nav-suffix { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .tutla-nav-drawer { transition: none; } }
+
 /* ── Tabs ───────────────────────────────────────────────────── */
 .tutla-tabs { scrollbar-width: none; }
 .tutla-tabs::-webkit-scrollbar { display: none; }

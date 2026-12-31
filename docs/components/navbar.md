@@ -2,7 +2,7 @@
 title: "Navbar"
 summary: "Fixed top navigation."
 created: "2026-07-07"
-updated: "2026-12-06"
+updated: "2026-12-31"
 isdoc: true
 ---
 
@@ -11,8 +11,10 @@ isdoc: true
 `Components` · import from `@tutla/design`
 
 Fixed top navigation. Transparent at the top of the page, frosts on scroll.
-Collapses to a hamburger drawer below 768px. Fully data-driven — pass your
-own `links`, `social` icons and an `action` (e.g. a sign-in `Button`).
+The links and social icons move into a hamburger drawer on phones, and on any
+wider screen where they don't fit in one row. Fully data-driven: pass your
+own `links`, `social` icons and an `action` (e.g. a sign-in `Button`), which
+stays in the bar at every size.
 
 ```ts
 import { Navbar } from "@tutla/design";
